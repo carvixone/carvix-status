@@ -4,17 +4,19 @@
     "url": "https://carvix.com",
     "icon": "https://status.carvix.com/globe.svg",
     "slug": "website",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.99%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 505,
-    "timeDay": 497,
-    "timeWeek": 583,
-    "timeMonth": 495,
-    "timeYear": 505,
-    "dailyMinutesDown": {}
+    "time": 493,
+    "timeDay": 260,
+    "timeWeek": 521,
+    "timeMonth": 480,
+    "timeYear": 493,
+    "dailyMinutesDown": {
+      "2026-12-09": 0
+    }
   }
 ]
