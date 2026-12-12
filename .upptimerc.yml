@@ -24,6 +24,186 @@ sites:
     url: https://carvix.com
     icon: https://status.carvix.com/globe.svg
 
+  # --- Our own servers (self-hosted on our AWS) --------------------------
+  # Checked directly; a failure pages PagerDuty like any Carvix outage.
+  # Chatwoot, Metabase, PostHog, Airbyte and Postiz sit behind Microsoft
+  # sign-in at the tools edge: they are added once the edge serves an
+  # unauthenticated health path for each (a sign-in redirect would read "up").
+  - name: Documenso (e-signatures)
+    slug: tool-documenso
+    url: https://documenso.carvixone.com/api/health
+    icon: https://status.carvix.com/server.svg
+  - name: Listmonk (email lists)
+    slug: tool-listmonk
+    url: https://listmonk.carvixone.com/health
+    icon: https://status.carvix.com/server.svg
+  - name: AccuLedger
+    slug: tool-acculedger
+    url: https://acculedger.carvixone.com/api/health
+    icon: https://status.carvix.com/server.svg
+
+  # --- Outside providers (their own public status feeds) -----------------
+  # Each check reads the provider's status JSON and looks at ONE part we use,
+  # by its id: partial or major outage = Down, degraded = Slow. Slugs start
+  # with "vendor-": the PagerDuty bridge never pages high urgency for them
+  # (low urgency only when PAGERDUTY_VENDOR_ROUTING_KEY is set).
+  - name: LiveKit · Calls and chat (real time)
+    slug: vendor-livekit-rtc
+    url: https://status.livekit.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"w6vlj3798sr9","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"w6vlj3798sr9","name":"Global Real Time Communication","status":"degraded_performance"'
+  - name: LiveKit · EDEN worker hosting (US East)
+    slug: vendor-livekit-agents
+    url: https://status.livekit.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"rg84mxb77y57","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"rg84mxb77y57","name":"US East - Cloud Agents","status":"degraded_performance"'
+  - name: LiveKit · Speech and voice (US East)
+    slug: vendor-livekit-inference
+    url: https://status.livekit.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"y3by6kk36ks2","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"y3by6kk36ks2","name":"US East - Inference","status":"degraded_performance"'
+  - name: LiveKit · Phone calls, SIP (US East)
+    slug: vendor-livekit-sip
+    url: https://status.livekit.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"n1bl6t93gxjp","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"n1bl6t93gxjp","name":"US East - SIP","status":"degraded_performance"'
+  - name: LiveKit · US phone numbers
+    slug: vendor-livekit-numbers
+    url: https://status.livekit.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"hl33tvh2rsyv","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"hl33tvh2rsyv","name":"US Phone Numbers","status":"degraded_performance"'
+  - name: LiveAvatar · Avatar API
+    slug: vendor-liveavatar
+    url: https://status.heygen.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01KKYCQG8K7CCFHMRWNZZCE4Z8","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01KKYCQG8K7CCFHMRWNZZCE4Z8","name":"https://api.liveavatar.com","status":"degraded_performance"'
+  - name: Moov · API
+    slug: vendor-moov-api
+    url: https://status.moov.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01HDHXXSMJYJTV0E2H5PPSPB3K","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01HDHXXSMJYJTV0E2H5PPSPB3K","name":"API Requests","status":"degraded_performance"'
+  - name: Moov · Payments
+    slug: vendor-moov-payments
+    url: https://status.moov.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01HDHXXSMJ1X8BSQX3HTWCVYRY","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01HDHXXSMJ1X8BSQX3HTWCVYRY","name":"Payments","status":"degraded_performance"'
+  - name: Moov · Webhooks
+    slug: vendor-moov-webhooks
+    url: https://status.moov.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01HDHXXSMJP2ZG3SATVHNF8VJB","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01HDHXXSMJP2ZG3SATVHNF8VJB","name":"Webhooks","status":"degraded_performance"'
+  - name: Moov · Moov.js (payment forms)
+    slug: vendor-moov-js
+    url: https://status.moov.io/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01HDHXXSMJD3SED10K542Z06WN","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01HDHXXSMJD3SED10K542Z06WN","name":"Moov.js","status":"degraded_performance"'
+  - name: Twilio · Toll-free texts, North America
+    slug: vendor-twilio-tollfree
+    url: https://status.twilio.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"32f2bm54nkvv","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"32f2bm54nkvv","name":"SMS Toll-Free, North America","status":"degraded_performance"'
+  - name: Twilio · Messaging (US East)
+    slug: vendor-twilio-sms
+    url: https://status.twilio.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"yvvy3vlp4djf","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"yvvy3vlp4djf","name":"SMS","status":"degraded_performance"'
+  - name: Twilio · Outbound calls, SIP trunking (US East)
+    slug: vendor-twilio-sip
+    url: https://status.twilio.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"mn1wpm35k4s4","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"mn1wpm35k4s4","name":"Termination","status":"degraded_performance"'
+  - name: Twilio · Voice, North America
+    slug: vendor-twilio-voice
+    url: https://status.twilio.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"2v3v92mz2m4h","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"2v3v92mz2m4h","name":"Voice, North America","status":"degraded_performance"'
+  - name: Deepgram · Speech to text (streaming)
+    slug: vendor-deepgram-stt
+    url: https://status.deepgram.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"s6v5z4lsl658","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"s6v5z4lsl658","name":"STT Streaming API","status":"degraded_performance"'
+  - name: Deepgram · Text to speech (streaming)
+    slug: vendor-deepgram-tts
+    url: https://status.deepgram.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"n25c7zcftj6w","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"n25c7zcftj6w","name":"TTS Streaming API","status":"degraded_performance"'
+  - name: Anthropic · Claude API
+    slug: vendor-anthropic
+    url: https://status.claude.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"k8w3r06qmzrp","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"k8w3r06qmzrp","name":"Claude API (api.anthropic.com)","status":"degraded_performance"'
+  - name: OpenAI · API
+    slug: vendor-openai
+    url: https://status.openai.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"01JMXBRMFE6N2NNT7DG6XZQ6PW","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"01JMXBRMFE6N2NNT7DG6XZQ6PW","name":"Chat Completions","status":"degraded_performance"'
+  - name: MarketCheck · Inventory search
+    slug: vendor-marketcheck
+    url: https://status.marketcheck.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"g4bbz2xw90jk","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"g4bbz2xw90jk","name":"Search - Inventory Search","status":"degraded_performance"'
+  - name: GitHub · Actions (deploys and this page)
+    slug: vendor-github-actions
+    url: https://www.githubstatus.com/api/v2/summary.json
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_regex_missing: '"id":"br0l2tvcx85d","name":"[^"]*","status":"(operational|degraded_performance|under_maintenance)"'
+    __dangerous__body_degraded: '"id":"br0l2tvcx85d","name":"Actions","status":"degraded_performance"'
+  # Postmark publishes its own format: the page state must be "operational".
+  - name: Postmark · Email delivery
+    slug: vendor-postmark
+    url: https://status.postmarkapp.com/api/v1/status
+    icon: https://status.carvix.com/globe.svg
+    maxResponseTime: 20000
+    __dangerous__body_down_if_text_missing: '"state":"operational"'
+  # Persona's status page has no machine-readable feed (incident.io, built in
+  # the browser). This checks that Persona's API answers: 401 without a key.
+  - name: Persona · Identity API (reachable)
+    slug: vendor-persona
+    url: https://api.withpersona.com/api/v1/inquiries
+    icon: https://status.carvix.com/globe.svg
+    expectedStatusCodes:
+      - 401
+    maxResponseTime: 20000
+
   # --- Not yet live: enable at production launch -------------------------
   # Commented out, not listed, because they fail today and every failure
   # pages PagerDuty (high urgency). Uncomment each one the day it serves.
@@ -68,7 +248,7 @@ status-website:
   favicon: https://status.carvix.com/favicon-192.png
   faviconSvg: https://status.carvix.com/favicon.svg
   introTitle: Carvix status
-  introMessage: See whether carvix.com, the Carvix API and the Help Center are working right now.
+  introMessage: See whether carvix.com, our own servers and the outside services we depend on are working right now.
 
   # Upptime has no customCSS field. themeUrl REPLACES Upptime's light and
   # dark themes (the file carries both schemes). Upptime then loads its own
