@@ -27,8 +27,9 @@ sites:
   # --- Our own servers (self-hosted on our AWS) --------------------------
   # Checked directly; a failure pages PagerDuty like any Carvix outage.
   # Chatwoot, Metabase, PostHog, Airbyte and Postiz sit behind Microsoft
-  # sign-in at the tools edge: they are added once the edge serves an
-  # unauthenticated health path for each (a sign-in redirect would read "up").
+  # sign-in at the tools edge, which serves only their health path without
+  # sign-in (carvix-platform #2812, deployed 2026-12-12). Those five expect
+  # exactly 200, so a sign-in redirect (302) reads Down, never "up".
   - name: Documenso (e-signatures)
     slug: tool-documenso
     url: https://documenso.carvixone.com/api/health
@@ -40,6 +41,36 @@ sites:
   - name: AccuLedger
     slug: tool-acculedger
     url: https://acculedger.carvixone.com/api/health
+    icon: https://status.carvix.com/server.svg
+  - name: Chatwoot (customer chat)
+    slug: tool-chatwoot
+    url: https://chat.carvixone.com/health
+    expectedStatusCodes:
+      - 200
+    icon: https://status.carvix.com/server.svg
+  - name: Metabase (reports)
+    slug: tool-metabase
+    url: https://metabase.carvixone.com/api/health
+    expectedStatusCodes:
+      - 200
+    icon: https://status.carvix.com/server.svg
+  - name: PostHog (analytics)
+    slug: tool-posthog
+    url: https://posthog.carvixone.com/_health
+    expectedStatusCodes:
+      - 200
+    icon: https://status.carvix.com/server.svg
+  - name: Airbyte (data sync)
+    slug: tool-airbyte
+    url: https://airbyte.carvixone.com/api/v1/health
+    expectedStatusCodes:
+      - 200
+    icon: https://status.carvix.com/server.svg
+  - name: Postiz (social posts)
+    slug: tool-postiz
+    url: https://postiz.carvixone.com/api/
+    expectedStatusCodes:
+      - 200
     icon: https://status.carvix.com/server.svg
 
   # --- Outside providers (their own public status feeds) -----------------
