@@ -1,7 +1,7 @@
 url: https://status.twilio.com/api/v2/summary.json
-status: up
+status: degraded
 code: 200
-responseTime: 60
-lastUpdated: 2026-12-19T01:57:31.555Z
+responseTime: 19
+lastUpdated: 2026-12-19T17:53:14.181Z
 startTime: 2026-12-12T02:01:10.074Z
 generator: Upptime <https://github.com/upptime/upptime>
