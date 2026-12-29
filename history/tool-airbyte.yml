@@ -1,7 +1,7 @@
 url: https://airbyte.carvixone.com/api/v1/health
 status: up
 code: 200
-responseTime: 256
-lastUpdated: 2026-12-28T02:44:06.066Z
+responseTime: 147
+lastUpdated: 2026-12-29T04:36:09.509Z
 startTime: 2026-12-12T20:55:30.329Z
 generator: Upptime <https://github.com/upptime/upptime>
